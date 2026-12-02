@@ -121,8 +121,8 @@ const WhatIfShotRenderer: React.FC<StickmanShotFrameProps> = ({
               yaw: pose === 'think' ? -0.35 : pose === 'point' ? 0.35 : 0.15,
               look: pose === 'point' ? 0.6 : 0.1,
               expr: mapExprToWhatIf(expr),
-              armL: pose === 'celebrate' ? { a: 140, b: -15 } : pose === 'shock' ? { a: 115, b: -20 } : { a: 16, b: -12 },
-              armR: pose === 'celebrate' ? { a: -140, b: 15 } : pose === 'point' ? { a: -78, b: 0 } : pose === 'think' ? { a: -110, b: -45 } : { a: -16, b: 12 },
+              armL: pose === 'celebrate' ? { a: 140, b: -15 } : pose === 'shock' ? { a: 118, b: -24 } : { a: 16, b: -12 },
+              armR: pose === 'celebrate' ? { a: -140, b: 15 } : pose === 'shock' ? { a: -118, b: 24 } : pose === 'point' ? { a: -78, b: 0 } : pose === 'think' ? { a: -110, b: -45 } : { a: -16, b: 12 },
             },
           },
           {
@@ -188,11 +188,11 @@ const WhatIfShotRenderer: React.FC<StickmanShotFrameProps> = ({
         )}
 
         {/* Props */}
-        {prop === 'mug' ? <Mug x={1090} y={670} rot={0} f={frame} /> : null}
-        {prop === 'cookie' ? <Cookie x={840} y={685} /> : null}
-        {prop === 'paper' ? <Paper x={840} y={675} /> : null}
-        {prop === 'clock' ? <AlarmClock x={1110} y={665} text="00:10" /> : null}
-        {prop === 'phone' ? <Phone x={1080} y={675} on={1} buzz={frame % 12 < 6 ? 1 : 0} f={frame} /> : null}
+        {prop === 'mug' ? <Mug x={1125} y={678} rot={0} f={frame} /> : null}
+        {prop === 'cookie' ? <Cookie x={810} y={685} s={0.7} /> : null}
+        {prop === 'paper' ? <Paper x={810} y={675} w={135} /> : null}
+        {prop === 'clock' ? <AlarmClock x={1185} y={678} s={0.44} text="00:10" /> : null}
+        {prop === 'phone' ? <Phone x={1145} y={672} w={76} on={1} buzz={frame % 12 < 6 ? 1 : 0} f={frame} /> : null}
       </g>
 
       {hudLabel ? <HudChip f={frame} label={hudLabel} icon="dot" /> : null}
