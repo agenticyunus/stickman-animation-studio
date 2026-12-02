@@ -383,7 +383,7 @@ def execute_render_job(
             if line.startswith("PROGRESS:"):
                 try:
                     render_pct = int(line.split(":", 1)[1])
-                    mapped = 38 + int(render_pct * 0.47)
+                    mapped = 45 + int(render_pct * 0.40)
                     push_log(mapped, f"Rendering stickman frames ({render_pct}%)...")
                 except ValueError:
                     pass

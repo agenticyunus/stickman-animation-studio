@@ -24,7 +24,9 @@ def load_env() -> dict:
 
 
 def run(cmd: list[str], check: bool = True):
-    return subprocess.run(cmd, cwd=str(ROOT), text=True, capture_output=True, check=check)
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    return subprocess.run(cmd, cwd=str(ROOT), text=True, capture_output=True, check=check, env=env)
 
 
 def main():
@@ -60,7 +62,7 @@ def main():
         run(["git", "remote", "set-url", "origin", clean_remote])
 
     auth_remote = f"https://x-access-token:{token}@github.com/agenticyunus/stickman-animation-studio.git"
-    push = run(["git", "push", "-u", auth_remote, "main"], check=False)
+    push = run(["git", "-c", "credential.helper=", "push", "-u", auth_remote, "main"], check=False)
     if push.returncode != 0:
         # Never leak token in output
         err_safe = (push.stderr or "").replace(token, "***")
