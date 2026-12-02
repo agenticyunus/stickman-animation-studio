@@ -110,13 +110,25 @@ def main():
     if not access_token:
         raise SystemExit("No OAuth access_token in firebase-tools.json; re-run `firebase login`.")
 
-    # Enable Email/Password Auth provider cleanly
-    requests.patch(
+    # Initialize Firebase Auth / Identity Platform & enable Email/Password provider cleanly
+    for svc in ("identitytoolkit.googleapis.com", "firestore.googleapis.com"):
+        requests.post(
+            f"https://serviceusage.googleapis.com/v1/projects/{project_id}/services/{svc}:enable",
+            headers={"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"},
+            timeout=15,
+        )
+    requests.post(
+        f"https://identitytoolkit.googleapis.com/v2/projects/{project_id}/identityPlatform:initializeAuth",
+        headers={"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"},
+        timeout=15,
+    )
+    cfg_resp = requests.patch(
         f"https://identitytoolkit.googleapis.com/admin/v2/projects/{project_id}/config?updateMask=signIn.email",
         headers={"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"},
         json={"signIn": {"email": {"enabled": True, "passwordRequired": True}}},
         timeout=15,
     )
+    print(f"Identity config patch: {cfg_resp.status_code}", flush=True)
 
     admin_email = env.get("ADMIN_EMAIL") or "admin@stickmotion.studio"
     admin_pass = env.get("ADMIN_PASSWORD") or f"Adm!{secrets.token_hex(5)}"

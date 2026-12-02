@@ -58,23 +58,33 @@ def main():
         print("ERROR: Firebase CLI is not logged in. Run `firebase login` first.", file=sys.stderr)
         sys.exit(1)
 
-    # 2. Provision brand-new Firebase project (or use existing .firebaserc if already provisioned for this workspace)
+    # 2. Provision brand-new Firebase project (or bind newly linked project)
     firebaserc = ROOT / ".firebaserc"
-    project_id = ""
-    if firebaserc.exists():
+    project_id = sys.argv[1] if len(sys.argv) > 1 else ""
+    if not project_id and firebaserc.exists():
         rc = json.loads(firebaserc.read_text(encoding="utf-8"))
         project_id = rc.get("projects", {}).get("default", "")
 
+    existing_projects = json.loads(res.stdout).get("result", [])
+    existing_ids = [p.get("projectId") for p in existing_projects if p.get("projectId")]
+
     if not project_id:
-        suffix = secrets.token_hex(3)
-        project_id = f"stickmotion-{suffix}"
-        print(f"Creating brand-new isolated Firebase project: {project_id}", flush=True)
-        create_res = run(["firebase", "projects:create", project_id, "--display-name", "StickMotion Studio"], check=False)
-        if create_res.returncode != 0:
-            print(create_res.stdout)
-            print(create_res.stderr, file=sys.stderr)
-            sys.exit(1)
-        firebaserc.write_text(json.dumps({"projects": {"default": project_id}}, indent=2), encoding="utf-8")
+        # Check if stickmotion-b90df1 or any stickmotion-* project was just linked in Firebase Console
+        matched = next((pid for pid in existing_ids if pid.startswith("stickmotion-")), "")
+        if matched:
+            project_id = matched
+            print(f"Using newly created Firebase project: {project_id}", flush=True)
+        else:
+            suffix = secrets.token_hex(3)
+            project_id = f"stickmotion-{suffix}"
+            print(f"Creating brand-new isolated Firebase project: {project_id}", flush=True)
+            create_res = run(["firebase", "projects:create", project_id, "--display-name", "StickMotion Studio"], check=False)
+            if create_res.returncode != 0:
+                print(create_res.stdout)
+                print(create_res.stderr, file=sys.stderr)
+                sys.exit(1)
+
+    firebaserc.write_text(json.dumps({"projects": {"default": project_id}}, indent=2), encoding="utf-8")
 
     run(["firebase", "use", project_id])
 
