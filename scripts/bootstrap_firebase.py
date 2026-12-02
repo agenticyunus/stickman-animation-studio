@@ -9,6 +9,7 @@ import json
 import os
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import time
@@ -21,8 +22,12 @@ ENV_PATH = ROOT / ".env"
 
 
 def run(cmd: list[str], cwd: Path = ROOT, check: bool = True) -> subprocess.CompletedProcess:
-    print(f"$ {' '.join(cmd)}", flush=True)
-    return subprocess.run(cmd, cwd=str(cwd), text=True, capture_output=True, shell=(os.name == "nt"), check=check)
+    exe = shutil.which(f"{cmd[0]}.cmd") or shutil.which(cmd[0]) or cmd[0]
+    full = [exe, *cmd[1:]]
+    if cmd[0] == "firebase" and "--non-interactive" not in full:
+        full.append("--non-interactive")
+    print(f"$ {' '.join(full)}", flush=True)
+    return subprocess.run(full, cwd=str(cwd), text=True, capture_output=True, check=check)
 
 
 def load_env() -> dict:

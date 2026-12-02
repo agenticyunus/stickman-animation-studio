@@ -7,9 +7,9 @@
 ## 1. Project Identity & Architecture
 - **Project Name**: StickMotion Studio (`stickman-animation-studio`)
 - **Date Created**: 2026-12-02
-- **Last Modified**: 2026-12-02 13:03
+- **Last Modified**: 2026-12-02 14:17
 - **Modus Operandi**: `epic-automate` + Remotion Stickman Engines
-  - **Frontend & Auth**: Brand-new Firebase Project (Firebase Hosting + Email/Password Auth, Admin-only user creation)
+  - **Frontend & Auth**: Isolated Firebase Project `stickmotion-13c1e` (Firebase Hosting + Email/Password Auth, Admin-only user creation)
   - **Real-Time State & RBAC**: Cloud Firestore (`/users`, `/automations`, `/settings`, `/adminVault`)
   - **Compute Server**: Kaggle T4 GPU (`NvidiaTeslaT4`) + local companion worker (`worker/local_dispatcher.py`)
   - **Asset Storage**: Hugging Face Datasets (`AgenticYunus/stickman-studio-assets`) with embedded HTML5 web player
@@ -21,34 +21,31 @@
 ## 2. Infrastructure Endpoints & Identifiers
 | Service | Resource | Identifier / URL | Status |
 |---|---|---|---|
-| **Firebase Hosting** | Web Frontend | *Pending `firebase login` to provision brand-new project* | Pending Auth |
-| **Cloud Firestore** | State Database | Rules & Indexes authored in `firestore.rules` & `firestore.indexes.json` | Ready |
-| **Kaggle Kernel** | Compute Worker | `agenticyunus/stickman-studio-worker` (`machine_shape: NvidiaTeslaT4`) | Auth Ready |
+| **Firebase Hosting** | Web Frontend | `https://stickmotion-13c1e.web.app` | Live |
+| **Cloud Firestore** | State Database | Project: `stickmotion-13c1e` (Rules & Indexes deployed) | Active |
+| **Firebase Auth** | Email/Password | Console: `https://console.firebase.google.com/project/stickmotion-13c1e/authentication` | Pending Spark "Get Started" |
+| **Kaggle Kernel** | Compute Worker | `agenticyunus/stickman-studio-worker` (`machine_shape: NvidiaTeslaT4`) | Ready |
 | **Hugging Face** | Storage Dataset | `https://huggingface.co/datasets/AgenticYunus/stickman-studio-assets` | Active |
 | **GitHub** | Source Code | `https://github.com/agenticyunus/stickman-animation-studio` | Synced (`main`) |
 
 ---
 
 ## 3. Credentials & Secrets Checklist (Never Store Raw Values Here)
-- [x] **GitHub PAT**: Configured in `.env` (`GITHUB_TOKEN`) — verified `@agenticyunus` (`repo`, `workflow`), push tested cleanly.
-- [x] **Hugging Face Token**: Configured in `.env` (`HF_TOKEN`) & `~/.cache/huggingface/token` — verified `@AgenticYunus`, dataset created.
+- [x] **GitHub PAT**: Configured in `.env` (`GITHUB_TOKEN`) — verified `@agenticyunus` (`repo`, `workflow`).
+- [x] **Hugging Face Token**: Configured in `.env` (`HF_TOKEN`) & `~/.cache/huggingface/token` — verified `@AgenticYunus`.
 - [x] **Kaggle API**: Configured in `.env`, `~/.kaggle/kaggle.json`, and `~/.kaggle/access_token` — verified `@agenticyunus`.
+- [x] **Firebase CLI**: Logged in as `agenticyunus@gmail.com`; `stickmotion-13c1e` provisioned & deployed.
 - [x] **Optional AI / Voice Keys**: `ELEVENLABS_API_KEY`, `ELEVENLABS_DARK_STORY_KEY`, `NVIDIA_API_KEY`, `KIE_API_KEY` configured in `.env`.
-- [ ] **Firebase CLI Authentication**: Waiting for user `firebase login` Google OAuth session to run `scripts/bootstrap_firebase.py` + `scripts/seed_admin.py` + `firebase deploy`.
 
 ---
 
 ## 4. Work Completed & Modifications Log
-- **2026-12-02**: Built shared Stickman Remotion engine & deterministic compiler (`shared/stickman/`) covering `what-if`, `dark-parable`, `whiteboard-sketch`, and `cartoon-3d` across `9:16`, `16:9`, and `1:1` aspect ratios and custom durations.
-- **2026-12-02**: Built AI Model choreographer + automatic **Revert to Pure Code Engine** fallback (`shared/stickman/llm.ts`).
-- **2026-12-02**: Built React + Vite + Tailwind + `@remotion/player` role-based Studio UI (`web/`), with Admin-only user creation, Admin TSX Code Editor, Admin Vault & Policies, and User workspace. Verified `tsc -b` and `vite build` pass.
-- **2026-12-02**: Built Kaggle T4 GPU worker (`worker/kaggle_executor.py`, `worker/kernel-metadata.json` with `NvidiaTeslaT4`), shared Edge-TTS/ElevenLabs/SFX pipeline (`worker/pipeline_core.py`), local companion dispatcher (`worker/local_dispatcher.py`), and `.github/workflows/dispatch-kaggle.yml`.
-- **2026-12-02**: Pushed clean source code to GitHub (`https://github.com/agenticyunus/stickman-animation-studio`).
+- **2026-12-02**: Provisioned brand-new Firebase project `stickmotion-13c1e`, created Firestore `(default)` database, deployed `firestore.rules` & `firestore.indexes.json`, registered Web App (`StickMotion Web`), built production bundle (`web/dist`), and deployed live to `https://stickmotion-13c1e.web.app`.
+- **2026-12-02**: Verified TypeScript checks (`WORKER_TSC:0`, `WEB_TSC:0`), compiler/fallback suite (`scripts/test_compiler.ts`), and local MP4 render (`EXPORT/what-if-rewind-smoke-smoke_whatif.mp4`).
 
 ---
 
 ## 5. Next Immediate Step
-1. Complete `firebase login` on this machine.
-2. Run `python scripts/bootstrap_firebase.py` and `python scripts/seed_admin.py`.
-3. Rebuild `web/` (`npm run build`) with generated `web/.env.local` and deploy `firebase deploy --only hosting,firestore`.
-4. Commit `.firebaserc` & updated `handoff.md` to GitHub and configure GitHub Actions secrets if cloud Kaggle dispatch via GitHub is desired.
+1. Enable free Spark-plan **Authentication -> Get Started -> Email/Password** in Firebase Console (`https://console.firebase.google.com/project/stickmotion-13c1e/authentication`).
+2. Run `python scripts/seed_admin.py` to seed Admin & Standard User accounts, `/settings/public`, and `/adminVault/keys`.
+3. Test live Admin & User login at `https://stickmotion-13c1e.web.app` and run an end-to-end render + Hugging Face upload.
