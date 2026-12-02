@@ -11,8 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-# Kaggle Secrets (or injected env vars)
-FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "")
+# Public project identifier + Kaggle User Secrets for credentials
+FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "stickmotion-13c1e")
 FIREBASE_WEB_API_KEY = os.environ.get("FIREBASE_WEB_API_KEY", "")
 WORKER_EMAIL = os.environ.get("WORKER_EMAIL", "")
 WORKER_PASSWORD = os.environ.get("WORKER_PASSWORD", "")
