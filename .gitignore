@@ -1,0 +1,35 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.env
+kaggle.json
+serviceAccountKey.json
+firebase-debug.log
+.firebase/
+
+# Dependencies & Build Artifacts
+node_modules/
+__pycache__/
+*.pyc
+.next/
+dist/
+build/
+out/
+
+# Local Media & Workspace Caches
+RAW/*
+!RAW/.gitkeep
+EXPORT/*
+!EXPORT/.gitkeep
+studio/public/*/
+studio/out/
+worker/kaggle_bundle/
+worker/remotion_worker/public/
+worker/remotion_worker/out/
+*.mp4
+*.wav
+*.mp3
+*.png
+*.jpg
+!REFERENCES/**

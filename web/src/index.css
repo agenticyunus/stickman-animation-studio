@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --surface-canvas: #0b0d12;
+  --surface-panel: #121620;
+  --surface-elevated: #171c28;
+  --border-subtle: #242b3d;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-amber: #f59e0b;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c3449 #0b0d12;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.font-mono-code {
+  font-family: 'Fragment Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'] {
+  accent-color: #f59e0b;
+}
